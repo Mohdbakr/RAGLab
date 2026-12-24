@@ -1,0 +1,42 @@
+# A made-up company's documents, written for this project, so you can try it without
+# downloading or licensing anything. They are examples, not audit advice.
+documents:
+  - id: audit-manual-2026
+    title: Sample Co Internal Audit Manual
+    version: Edition 2
+    file: audit-manual-2026.md
+    framework: INTERNAL
+    doc_type: manual
+    status: current
+    rights: own-content
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-01-01
+    structure: markdown
+
+  - id: audit-manual-2023
+    title: Sample Co Internal Audit Manual
+    version: Edition 1
+    file: audit-manual-2023.md
+    framework: INTERNAL
+    doc_type: manual
+    status: replaced
+    rights: own-content
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2023-01-01
+    effective_to: 2025-12-31
+    structure: markdown
+
+  - id: escalation-policy
+    title: Sample Co Suspected Fraud Escalation Policy
+    version: Edition 1
+    file: escalation-policy.md
+    framework: INTERNAL
+    doc_type: policy
+    status: current
+    rights: own-content
+    access: [audit-leadership]
+    owner: Chief audit executive
+    effective_from: 2025-06-01
+    structure: markdown

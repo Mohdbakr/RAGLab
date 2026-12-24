@@ -1,0 +1,47 @@
+# One entry per document. Download each file yourself and save it under `file`,
+# next to this catalog, then run `auditbrain sync`. Files are git-ignored.
+documents:
+  - id: yellow-book-2024
+    title: Government Auditing Standards (Yellow Book)
+    version: 2024 Revision
+    file: yellow-book-2024.pdf
+    source_url: https://www.gao.gov/products/gao-24-106786
+    framework: GAGAS
+    doc_type: standard
+    status: current
+    rights: public-domain
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2025-12-15
+    structure: gagas
+
+  - id: green-book-2025
+    title: Standards for Internal Control in the Federal Government (Green Book)
+    version: 2025 Revision
+    file: green-book-2025.pdf
+    source_url: https://www.gao.gov/products/gao-25-107721
+    framework: GREEN-BOOK
+    doc_type: standard
+    status: current
+    rights: public-domain
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2025-10-01
+    structure: green-book
+
+  # The IIA requires an annual license to include its content in software, including AI:
+  # https://www.theiia.org/en/about-us/licensing/
+  # Stays in quarantine until someone who holds that license sets rights: license-held.
+  - id: iia-standards-2024
+    title: Global Internal Audit Standards
+    version: "2024"
+    file: iia-global-internal-audit-standards-2024.pdf
+    source_url: https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: license-needed
+    access: [audit]
+    owner: Audit methodology
+    effective_from: 2025-01-09
+    structure: iia

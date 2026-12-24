@@ -1,0 +1,8 @@
+# Standards are downloaded by whoever runs this, never committed: some are copyrighted.
+library/*
+!library/catalog.yaml
+!library/questions.yaml
+
+# Built by `auditbrain sync` / `auditbrain ask`
+.index.npz
+.gaps.jsonl
