@@ -64,7 +64,7 @@ async def test_deleted_files_leave_the_index(settings: Settings) -> None:
 
 async def test_a_document_that_fails_its_label_check_is_pulled(settings: Settings) -> None:
     await sync(settings)
-    edit_entry(settings, "audit-manual-2026", rights="license-needed")
+    edit_entry(settings, "audit-manual-2026", rights="unconfirmed")
     report = await sync(settings)
     assert "audit-manual-2026" in report.quarantined
     assert "audit-manual-2026" not in loaded_ids(settings)

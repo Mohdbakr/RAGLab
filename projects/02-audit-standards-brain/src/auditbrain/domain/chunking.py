@@ -41,10 +41,8 @@ def split_sections(blocks: list[Block], levels: list[Level]) -> list[Section]:
         depth, match = found
         level = levels[depth]
         ref = match.groupdict().get("ref")
-        heading = ref if level.keep_line and ref else block.text.lstrip("# ")
+        heading = block.text.lstrip("# ")
         if heading == headings[depth]:
-            if level.keep_line:
-                sections[-1].blocks.append(block)
             continue
 
         deeper = [None] * (len(levels) - depth - 1)
@@ -60,7 +58,6 @@ def split_sections(blocks: list[Block], levels: list[Level]) -> list[Section]:
                 path=tuple(h for h in headings if h),
                 refs=[nearest_ref] if nearest_ref else [],
                 authority=next((a for a in reversed(authorities) if a), "unspecified"),
-                blocks=[block] if level.keep_line else [],
             )
         )
     return [s for s in sections if s.blocks]

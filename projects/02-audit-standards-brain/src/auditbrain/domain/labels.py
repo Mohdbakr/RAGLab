@@ -16,7 +16,6 @@ class Level(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     heading: str
-    keep_line: bool = False  # the matching line is also body text, e.g. "3.18 Auditors must..."
     authority: dict[str, Authority] = {}
 
     @field_validator("heading")
@@ -60,8 +59,8 @@ def check_label(entry: dict[str, Any], rules: LabelRules) -> tuple[DocumentLabel
         problems.append("access: no group may open this document")
     if label.structure not in rules.structures:
         problems.append(f"structure: {label.structure!r} is not defined")
-    if label.rights == "license-needed":
-        problems.append("rights: the publisher requires a license to load this into software")
+    if label.rights == "unconfirmed":
+        problems.append("rights: nobody has confirmed this may be loaded into software")
     if label.status == "replaced" and label.effective_to is None:
         problems.append("effective_to: required when status is 'replaced'")
     return (None, problems) if problems else (label, [])

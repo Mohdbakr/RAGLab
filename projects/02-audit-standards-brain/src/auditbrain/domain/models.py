@@ -57,7 +57,7 @@ class Chunk(BaseModel):
 
     Attributes:
         lines: ``(page, text)`` pairs, so a quote can be traced to its exact page.
-        refs: Paragraph or standard numbers the passage covers, e.g. ``["3.18"]``.
+        refs: Standard or section numbers the passage covers, e.g. ``["9.1"]``.
     """
 
     label: DocumentLabel
@@ -86,6 +86,8 @@ class Chunk(BaseModel):
         parts = [f"{self.label.title}, {self.label.version}"]
         if self.refs:
             parts.append(self.refs[0] if len(self.refs) == 1 else f"{self.refs[0]}-{self.refs[-1]}")
+        elif self.path:
+            parts.append(self.path[0])
         return ", ".join([*parts, where])
 
 
@@ -107,17 +109,18 @@ class Asker:
     def may_see(self, label: DocumentLabel) -> bool:
         """Whether a document may be searched for this person and date.
 
-        With no date, only current documents count. With one, whatever was in
-        force that day counts, even if it has since been replaced.
+        With no date, only current documents already in force count. With one,
+        whatever is in force that day counts, even if since replaced or still to come.
         """
         if not (self.groups | {EVERYONE}) & set(label.access):
             return False
-        if self.as_of is None:
-            return label.status == "current"
+        if self.as_of is None and label.status != "current":
+            return False
+        day = self.as_of or date.today()
         return (
             label.status != "draft"
-            and label.effective_from <= self.as_of
-            and (label.effective_to is None or self.as_of <= label.effective_to)
+            and label.effective_from <= day
+            and (label.effective_to is None or day <= label.effective_to)
         )
 
 

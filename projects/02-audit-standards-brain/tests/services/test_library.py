@@ -9,8 +9,9 @@ from fpdf import FPDF
 
 from auditbrain.core.exceptions import CatalogError, ReadError
 from auditbrain.domain.chunking import split_sections
-from auditbrain.domain.labels import LabelRules
+from auditbrain.domain.labels import LabelRules, check_label
 from auditbrain.services.library import load_catalog, read_document
+from tests.conftest import PROJECT
 
 
 def write_pdf(path: Path, pages: list[list[str]], table: list[list[str]] | None = None) -> None:
@@ -52,16 +53,20 @@ def test_pdf_keeps_pages_and_tables_and_drops_running_headers(tmp_path: Path) ->
     ]
 
 
-def test_a_gagas_style_pdf_yields_numbered_labelled_sections(
+def test_an_iia_style_pdf_yields_numbered_labelled_sections(
     tmp_path: Path, rules: LabelRules
 ) -> None:
-    path = tmp_path / "gagas.pdf"
-    write_pdf(
-        path,
-        [["Chapter 3: Ethics", "Requirements: General", "3.18 Auditors must be independent."]],
-    )
-    (section,) = split_sections(read_document(path), rules.structures["gagas"])[1:]
-    assert (section.refs, section.authority) == (["3.18"], "mandatory")
+    path = tmp_path / "standards.pdf"
+    write_pdf(path, [["Standard 1.1 Sample Title", "Requirements", "Auditors must do this."]])
+    (section,) = split_sections(read_document(path), rules.structures["iia-standards"])[1:]
+    assert (section.refs, section.authority) == (["1.1"], "mandatory")
+
+
+def test_the_shipped_catalog_is_valid_apart_from_its_unconfirmed_rights(rules: LabelRules) -> None:
+    entries = load_catalog(PROJECT / "library")
+    assert entries
+    for entry in entries:
+        assert [p.split(":")[0] for p in check_label(entry, rules)[1]] == ["rights"]
 
 
 def test_text_pages_follow_their_markers(tmp_path: Path) -> None:

@@ -33,31 +33,35 @@ uv run auditbrain ask "Who do I tell if I suspect fraud?" --library sample --gro
 uv run auditbrain ask "How long did we keep workpapers?" --library sample --as-of 2024-06-30
 ```
 
-## Use real standards
+## Use the IIA's documents
 
-1. Download the files listed in `library/catalog.yaml` and save them in `library/`
-   under the names given there. The Yellow Book and Green Book are ready to go.
-2. Run `uv run auditbrain sync`. It reports what was loaded, what's missing and
-   what was quarantined, with reasons.
-3. Write `library/questions.yaml` (copy the format from `sample/`), and run
+`library/catalog.yaml` lists the Global Internal Audit Standards, the five Topical
+Requirements issued so far, and four of their user guides.
+
+1. Get permission first (see below), then set `rights: permission-held` on the
+   documents it covers.
+2. Download those files and save them in `library/` under the names in the catalog.
+3. Run `uv run auditbrain sync`. It reports what was loaded, what's missing and what
+   was quarantined, with reasons.
+4. Write `library/questions.yaml` (copy the format from `sample/`), and run
    `uv run auditbrain eval`.
 
-To add a document, add a catalog entry. If its headings look different from the
-ones in `label_rules.yaml`, describe them there under `structures`.
+To add a document, such as another guide or your own audit manual, add a catalog
+entry. If its headings look different from the ones in `label_rules.yaml`, describe
+them there under `structures`.
 
-> **Not yet tested on the real PDFs.** The `gagas`, `green-book` and `iia` heading
-> patterns are based on descriptions of those documents. After the first sync, check a few
-> searches against the PDF. If no heading matches, sync quarantines the document
-> instead of loading it badly.
+> **Not yet tested on the real PDFs.** The IIA heading patterns come from descriptions of
+> the Standards and the Cybersecurity documents. The other Topical Requirements are
+> assumed to follow the same layout. After the first sync, check a few searches against
+> the PDF. If no heading matches, sync quarantines the document instead of loading it badly.
 
-### Copyright
+### Permission
 
-- **GAO's Yellow Book** says it isn't subject to copyright in the United States. See
-  [GAO's terms](https://www.gao.gov/copyright) for both GAO documents.
-- **IIA standards** need care. The IIA says including its content in software,
-  including AI, [requires an annual license](https://www.theiia.org/en/about-us/licensing/).
-  The catalog entry is therefore marked `license-needed`, which keeps it in
-  quarantine. If you hold a license, change it to `license-held`.
+The IIA's [licensing page](https://www.theiia.org/en/about-us/licensing/) says no
+annual license is needed for internal audit work within your organization, but that
+"Inclusion in software programs (including AI)" does need one. It doesn't say which
+applies to an internal tool like this. Ask licensing@theiia.org. Until then every IIA
+entry is marked `unconfirmed`, which keeps it in quarantine.
 
 Documents in `library/` are git-ignored, so they're never committed.
 
@@ -101,8 +105,10 @@ flowchart TD
   heading, the two never share a chunk, and the judge rejects an answer that turns
   guidance into a requirement.
 - **`--as-of` a date.** An audit of an earlier period is held to the standard in force
-  then. Without a date, replaced editions are never searched.
-- **Paragraph numbers in citations**, such as 3.18, next to the page.
+  then, and a future date shows what's coming, such as the Organizational Resilience
+  requirement that takes effect on April 30, 2027. Without a date, only documents in
+  force today are searched.
+- **Standard numbers in citations**, such as 9.1, next to the page.
 
 ## Limits
 

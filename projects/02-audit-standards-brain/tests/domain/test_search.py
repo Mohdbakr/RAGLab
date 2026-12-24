@@ -6,10 +6,10 @@ from auditbrain.domain.search import bm25_scores, fuse, tokenize
 
 
 def test_identifiers_stay_whole() -> None:
-    assert tokenize("See 3.18, GAO-24-106786 and IA-204.") == [
+    assert tokenize("See 3.18, SOX-404 and IA-204.") == [
         "see",
         "3.18",
-        "gao-24-106786",
+        "sox-404",
         "ia-204",
     ]
 

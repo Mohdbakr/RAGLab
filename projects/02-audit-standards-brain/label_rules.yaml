@@ -1,38 +1,38 @@
 # Every document label must come from these lists. No match? The document goes to
 # quarantine for a human, and nothing from it can be searched or quoted.
 labels:
-  framework: [GAGAS, GREEN-BOOK, IIA, INTERNAL]
+  framework: [IIA, INTERNAL]
   doc_type: [standard, guidance, manual, policy]
   status: [current, replaced, draft]
-  # license-needed is always quarantined. See "Copyright" in the README.
-  rights: [public-domain, own-content, license-held, license-needed]
+  # unconfirmed is always quarantined. See "Permission" in the README.
+  rights: [public-domain, own-content, permission-held, unconfirmed]
   access: [everyone, audit, audit-leadership]
 
 # How each family of documents marks its sections, outermost level first.
 #   heading:   a line matching this starts a new section at that level.
-#   ref:       a named group called "ref" becomes the paragraph/standard number in citations.
+#   ref:       a named group called "ref" becomes the standard number in citations.
 #   authority: the first pattern found in the heading labels everything beneath it.
 structures:
-  gagas:
-    - heading: '^Chapter \d+: .+'
-    - heading: '^(Requirements?|Application Guidance): .+'
-      authority: {'^Requirement': mandatory, '^Application Guidance': guidance}
-    - heading: '^(?P<ref>\d{1,2}\.\d{2,3})\s+\S'
-      keep_line: true
-
-  green-book:
-    - heading: '^Principle \d+\b.*'
-    - heading: '^(?P<ref>(?:OV)?\d{1,2}\.\d{2})\s+\S'
-      keep_line: true
-
-  iia:
-    - heading: '^Domain [IVX]+: .+'
-    - heading: '^Principle \d+ .+'
-    - heading: '^Standard (?P<ref>\d+\.\d+) .+'
+  # Global Internal Audit Standards
+  iia-standards:
+    - heading: '^(Domain [IVX]+: .+|Fundamentals of the Global Internal Audit Standards|Glossary|Applying the Global Internal Audit Standards in the Public Sector)$'
+    - heading: '^Principle \d+ [A-Z].*[^.,;:)]$'
+    - heading: '^Standard (?P<ref>\d+\.\d+) [A-Z].*[^.,;:)]$'
     - heading: '^(Requirements|Considerations for Implementation|Examples of Evidence of Conformance)$'
       authority:
         '^Requirements': mandatory
         '^(Considerations|Examples)': guidance
+
+  iia-topical-requirement:
+    - heading: '^((GOVERNANCE|RISK MANAGEMENT|CONTROLS): .+|About The Institute of Internal Auditors)$'
+    - heading: '^Requirements:$'
+      authority: {'^Requirements': mandatory}
+
+  # User guides explain the Topical Requirements. Nothing in them is a requirement.
+  iia-user-guide:
+    - heading: '^(Overview of Topical Requirements|Applicability, Risk, and Professional Judgment|Considerations|Performance, Documentation, and Reporting|Quality Assurance|Appendix [A-Z]\. .+|About The Institute of Internal Auditors)$'
+      authority: {'.': guidance}
+    - heading: '^(Governance|Risk Management|Control Process) (Considerations|Requirements)$'
 
   markdown:
     - heading: '^# .+'

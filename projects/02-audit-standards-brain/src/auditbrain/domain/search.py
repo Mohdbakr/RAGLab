@@ -6,7 +6,7 @@ import math
 import re
 from collections import Counter
 
-# Keeps identifiers whole: "3.18", "GAO-24-106786", "SOX-404".
+# Keeps identifiers whole: "9.1", "IA-204", "SOX-404".
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*")
 _STOPWORDS = frozenset(
     [

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 import pytest
@@ -25,7 +25,7 @@ def test_a_valid_entry_has_no_problems(rules: LabelRules) -> None:
         ({"access": ["everyone", "typo"]}, "access"),
         ({"access": []}, "access"),
         ({"structure": "unknown"}, "structure"),
-        ({"rights": "license-needed"}, "license"),
+        ({"rights": "unconfirmed"}, "confirmed"),
         ({"status": "replaced"}, "effective_to"),
         ({"effective_from": "soon"}, "effective_from"),
         ({"surprise": 1}, "surprise"),
@@ -49,6 +49,12 @@ class TestMaySee:
     @pytest.mark.parametrize("status", ["replaced", "draft"])
     def test_without_a_date_only_current_documents_count(self, status: str) -> None:
         assert not Asker().may_see(make_label(status=status, effective_to=date(2025, 12, 31)))
+
+    def test_a_document_not_yet_in_force_needs_a_later_date(self) -> None:
+        start = date.today() + timedelta(days=1)
+        upcoming = make_label(effective_from=start)
+        assert not Asker().may_see(upcoming)
+        assert Asker(as_of=start).may_see(upcoming)
 
     def test_a_date_selects_what_was_in_force_including_both_end_days(self) -> None:
         old = make_label(status="replaced", effective_to=date(2025, 12, 31))
