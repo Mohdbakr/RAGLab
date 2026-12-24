@@ -1,0 +1,147 @@
+# One entry per document. Save each file under `file`, next to this catalog, then run
+# `auditbrain sync`. Files are git-ignored.
+#
+# Everything here is IIA content, so it starts as `rights: unconfirmed` and stays in
+# quarantine. The IIA lists "Inclusion in software programs (including AI)" as needing an
+# annual license: https://www.theiia.org/en/about-us/licensing/
+# Once you've confirmed you may use a document this way, set rights: permission-held.
+documents:
+  - id: iia-standards-2024
+    title: Global Internal Audit Standards
+    version: "2024"
+    file: iia-standards-2024.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9_printable.pdf
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2025-01-09
+    structure: iia-standards
+
+  - id: iia-tr-cybersecurity
+    title: Cybersecurity Topical Requirement
+    version: Effective 2026-02-05
+    file: iia-tr-cybersecurity.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/topical-requirements/cybersecurity/cybersecurity_topical_requirement.pdf
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-02-05
+    structure: iia-topical-requirement
+
+  - id: iia-guide-cybersecurity
+    title: Cybersecurity Topical Requirement User Guide
+    version: Effective 2026-02-05
+    file: iia-guide-cybersecurity.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/topical-requirements/cybersecurity/cybersecurity_tr_user_guide.pdf
+    framework: IIA
+    doc_type: guidance
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-02-05
+    structure: iia-user-guide
+
+  - id: iia-tr-third-party
+    title: Third-Party Topical Requirement
+    version: Effective 2026-09-15
+    file: iia-tr-third-party.pdf
+    source_url: https://www.theiia.org/en/standards/2024-standards/topical-requirements/third-party/
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-09-15
+    structure: iia-topical-requirement
+
+  - id: iia-guide-third-party
+    title: Third-Party Topical Requirement User Guide
+    version: Effective 2026-09-15
+    file: iia-guide-third-party.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/topical-requirements/third-party/third_party_tr_user_guide_english.pdf
+    framework: IIA
+    doc_type: guidance
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-09-15
+    structure: iia-user-guide
+
+  - id: iia-tr-organizational-behavior
+    title: Organizational Behavior Topical Requirement
+    version: Effective 2026-12-15
+    file: iia-tr-organizational-behavior.pdf
+    source_url: https://www.theiia.org/en/standards/2024-standards/topical-requirements/organizational-behavior/
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-12-15
+    structure: iia-topical-requirement
+
+  - id: iia-guide-organizational-behavior
+    title: Organizational Behavior Topical Requirement User Guide
+    version: Effective 2026-12-15
+    file: iia-guide-organizational-behavior.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/tr/ob/org_behav_topical_requirement_ug_en.pdf
+    framework: IIA
+    doc_type: guidance
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2026-12-15
+    structure: iia-user-guide
+
+  - id: iia-tr-organizational-resilience
+    title: Organizational Resilience Topical Requirement
+    version: Effective 2027-04-30
+    file: iia-tr-organizational-resilience.pdf
+    source_url: https://www.theiia.org/en/standards/2024-standards/topical-requirements/organizational-resilience/
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2027-04-30
+    structure: iia-topical-requirement
+
+  - id: iia-guide-organizational-resilience
+    title: Organizational Resilience Topical Requirement User Guide
+    version: Effective 2027-04-30
+    file: iia-guide-organizational-resilience.pdf
+    source_url: https://www.theiia.org/globalassets/site/standards/tr/or/org_resilience_tr_ug_en.pdf
+    framework: IIA
+    doc_type: guidance
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2027-04-30
+    structure: iia-user-guide
+
+  - id: iia-tr-anti-corruption
+    title: Anti-Corruption Topical Requirement
+    version: Effective 2027-11-23
+    file: iia-tr-anti-corruption.pdf
+    source_url: https://www.theiia.org/en/standards/2024-standards/topical-requirements/anti-corruption/
+    framework: IIA
+    doc_type: standard
+    status: current
+    rights: unconfirmed
+    access: [everyone]
+    owner: Audit methodology
+    effective_from: 2027-11-23
+    structure: iia-topical-requirement

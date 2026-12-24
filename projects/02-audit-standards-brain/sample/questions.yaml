@@ -1,0 +1,40 @@
+# Each question says where its answer is, or that it must be refused.
+- question: How many items do I test for a weekly control?
+  document: audit-manual-2026
+  page: 2
+- question: How long must someone wait before auditing an area they used to work in?
+  document: audit-manual-2026
+  page: 1
+  never_show: [audit-manual-2023]
+- question: How long do we keep workpapers?
+  document: audit-manual-2026
+  page: 3
+  never_show: [audit-manual-2023]
+- question: How long did we have to keep workpapers for a 2024 engagement?
+  as_of: 2024-06-30
+  document: audit-manual-2023
+  page: 2
+  never_show: [audit-manual-2026]
+- question: What is form IA-204 for?
+  document: audit-manual-2026
+  page: 3
+- question: Who has to sign off a workpaper, and by when?
+  document: audit-manual-2026
+  page: 2
+- question: Is a workshop with process owners required?
+  document: audit-manual-2026
+  page: 1
+- question: Do we have to verify the fix before closing a high finding?
+  document: audit-manual-2026
+  page: 4
+- question: Who do I tell first if I suspect fraud?
+  groups: [audit-leadership]
+  document: escalation-policy
+  page: 1
+- question: Who do I tell first if I suspect fraud?
+  refuse: true
+  never_show: [escalation-policy]
+- question: What is the travel expense limit for auditors?
+  refuse: true
+- question: Can we use a generative AI tool to write workpapers?
+  refuse: true
